@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Little Games</title>
+<meta name="theme-color" content="#E4D3B4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Little Games">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood:#E4D3B4; --wood-hi:#EEE1C8; --ink:#6B5840;
+    --num:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+    --gap:clamp(18px,3.5vmin,40px);
+    --label:clamp(17px,2.6vmin,24px);
+    --vh:100vh;
+  }
+  @supports (height:100dvh){ :root{ --vh:100dvh; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(120% 90% at 50% 0%,var(--wood-hi),var(--wood) 70%);
+    background-color:var(--wood);
+    color:var(--ink); font-family:var(--num);
+    -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation; overflow:hidden;
+  }
+  main{
+    /* portrait: 2 × 2 */
+    --cols:2; --rows:2;
+    --s:min(
+      calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 3*var(--gap)) / 2),
+      calc((var(--vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 3*var(--gap) - 2*(var(--label)*1.9)) / 2),
+      300px);
+    height:var(--vh);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display:grid; place-content:center;
+    grid-template-columns:repeat(var(--cols),var(--s));
+    gap:var(--gap);
+  }
+  @media (orientation:landscape){
+    main{
+      /* landscape: one row of 4 */
+      --cols:4; --rows:1;
+      --s:min(
+        calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 5*var(--gap)) / 4),
+        calc(var(--vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2*var(--gap) - var(--label)*1.9),
+        260px);
+    }
+  }
+  a.game{
+    display:flex; flex-direction:column; align-items:center;
+    text-decoration:none; color:inherit; outline:none;
+    transition:transform .14s ease;
+  }
+  a.game img{
+    width:var(--s); height:var(--s); display:block;
+    border-radius:22.5%;
+    box-shadow:0 2px 0 rgba(107,88,64,.12),0 10px 24px -8px rgba(107,88,64,.45);
+    -webkit-user-drag:none; pointer-events:none;
+  }
+  a.game span{
+    font-size:var(--label); font-weight:600; letter-spacing:.01em;
+    margin-top:calc(var(--label)*.55); line-height:1.1; white-space:nowrap; max-width:calc(var(--s) + var(--gap)); text-align:center;
+  }
+  a.game:active{transform:scale(.93)}
+  a.game:focus-visible img{box-shadow:0 0 0 4px var(--ink)}
+</style>
+</head>
+<body>
+<main id="games" aria-label="Games">
+  <a class="game" href="/little-block-out/"><img src="game-block-out.png" alt=""><span>Little Block Out</span></a>
+  <a class="game" href="/little-garden/"><img src="game-garden.png" alt=""><span>Little Garden</span></a>
+  <a class="game" href="/little-bones/"><img src="game-bones.png" alt=""><span>Little Bones</span></a>
+  <a class="game" href="/little-bowling/"><img src="game-bowling.png" alt=""><span>Little Bowling</span></a>
+</main>
+</body>
+</html>
