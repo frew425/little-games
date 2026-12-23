@@ -1,7 +1,7 @@
 {
   "name": "Little Games",
   "short_name": "Games",
-  "start_url": "/",
+  "start_url": "/little-games/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#E4D3B4",

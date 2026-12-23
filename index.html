@@ -35,30 +35,24 @@
     touch-action:manipulation; overflow:hidden;
   }
   main{
-    /* portrait: 2 × 2 */
-    --cols:2; --rows:2;
+    --cols:2; --rows:3; --cap:300px;
     --s:min(
-      calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 3*var(--gap)) / 2),
-      calc((var(--vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 3*var(--gap) - 2*(var(--label)*1.9)) / 2),
-      300px);
+      calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - (var(--cols) + 1)*var(--gap)) / var(--cols)),
+      calc((var(--vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - (var(--rows) + 1)*var(--gap) - var(--rows)*var(--label)*1.9) / var(--rows)),
+      var(--cap));
     height:var(--vh);
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    display:grid; place-content:center;
-    grid-template-columns:repeat(var(--cols),var(--s));
+    display:flex; flex-wrap:wrap; justify-content:center; align-content:center;
     gap:var(--gap);
+    max-width:calc(var(--cols)*var(--s) + (var(--cols) - 1)*var(--gap) + env(safe-area-inset-left) + env(safe-area-inset-right));
+    margin:0 auto;
   }
-  @media (orientation:landscape){
-    main{
-      /* landscape: one row of 4 */
-      --cols:4; --rows:1;
-      --s:min(
-        calc((100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 5*var(--gap)) / 4),
-        calc(var(--vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2*var(--gap) - var(--label)*1.9),
-        260px);
-    }
-  }
+  /* wider portrait screens (iPad): 3 + 2 */
+  @media (orientation:portrait) and (min-aspect-ratio:3/5){ main{--cols:3; --rows:2; --cap:280px} }
+  /* sideways: one row */
+  @media (orientation:landscape){ main{--cols:5; --rows:1; --cap:240px} }
   a.game{
-    display:flex; flex-direction:column; align-items:center;
+    width:var(--s); display:flex; flex-direction:column; align-items:center;
     text-decoration:none; color:inherit; outline:none;
     transition:transform .14s ease;
   }
@@ -82,6 +76,7 @@
   <a class="game" href="/little-garden/"><img src="game-garden.png" alt=""><span>Little Garden</span></a>
   <a class="game" href="/little-bones/"><img src="game-bones.png" alt=""><span>Little Bones</span></a>
   <a class="game" href="/little-bowling/"><img src="game-bowling.png" alt=""><span>Little Bowling</span></a>
+  <a class="game" href="/little-cards/"><img src="game-cards.png" alt=""><span>Little Cards</span></a>
 </main>
 </body>
 </html>
