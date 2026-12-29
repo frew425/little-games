@@ -47,10 +47,11 @@
     max-width:calc(var(--cols)*var(--s) + (var(--cols) - 1)*var(--gap) + env(safe-area-inset-left) + env(safe-area-inset-right));
     margin:0 auto;
   }
-  /* wider portrait screens (iPad): 3 + 2 */
+  /* wider portrait screens (iPad): 3 + 3 */
   @media (orientation:portrait) and (min-aspect-ratio:3/5){ main{--cols:3; --rows:2; --cap:280px} }
-  /* sideways: one row */
-  @media (orientation:landscape){ main{--cols:5; --rows:1; --cap:240px} }
+  /* sideways: one row on a phone, 3 + 3 on an iPad */
+  @media (orientation:landscape){ main{--cols:6; --rows:1; --cap:240px} }
+  @media (orientation:landscape) and (min-height:600px){ main{--cols:3; --rows:2; --cap:280px} }
   a.game{
     width:var(--s); display:flex; flex-direction:column; align-items:center;
     text-decoration:none; color:inherit; outline:none;
@@ -77,6 +78,7 @@
   <a class="game" href="/little-bones/"><img src="game-bones.png" alt=""><span>Little Bones</span></a>
   <a class="game" href="/little-bowling/"><img src="game-bowling.png" alt=""><span>Little Bowling</span></a>
   <a class="game" href="/little-cards/"><img src="game-cards.png" alt=""><span>Little Cards</span></a>
+  <a class="game" href="/little-lava/"><img src="game-lava.png" alt=""><span>Little Lava</span></a>
 </main>
 </body>
 </html>
